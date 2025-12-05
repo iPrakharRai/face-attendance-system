@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+venv/
+faceapp/
+faceapp2/
+faceapp3/
+
+# Sensitive project data
+photos/
+photos_clean/
+attendance/
+encodings/
+
+# Logs
+*.log
+
+# Uvicorn reload files
+*.reload

@@ -1,0 +1,86 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Face Attendance — Live</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <!-- SIDEBAR -->
+    <aside class="sidebar panel">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <!-- medium logo, top-left (A medium) -->
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="8" width="84" height="84" rx="12" fill="#ECDFCC" opacity="0.08"/>
+            <path d="M28 66 L44 34 L60 66 Z" fill="#ECDFCC"/>
+            <circle cx="76" cy="28" r="7" fill="#ECDFCC"/>
+          </svg>
+        </div>
+        <div>
+          <div class="title">Face Attendance</div>
+          <div class="subtitle small">Live session</div>
+        </div>
+      </div>
+
+      <nav class="nav small">
+        <div class="nav-item" onclick="location.href='admin.html'">Admin</div>
+        <div class="nav-item">Live</div>
+        <div class="nav-item" onclick="window.open('/download_attendance')">Download</div>
+      </nav>
+
+      <div class="small" style="margin-top:auto">
+        © YourOrg · <span id="dateSmall"></span>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="content">
+      <div class="topbar">
+        <div class="info small">Camera feed — allow access when prompted</div>
+        <div class="info small" id="status">Status: ready</div>
+      </div>
+
+      <div class="panel">
+        <div class="video-frame neon" id="videoWrap">
+          <video id="video" autoplay muted playsinline></video>
+        </div>
+
+        <div style="display:flex;gap:12px;align-items:center;margin-top:12px">
+          <button class="big-btn" id="markBtn">Mark Present</button>
+          <button class="btn" id="snapBtn">Snapshot</button>
+          <button class="btn" id="studentsBtn">Students</button>
+        </div>
+
+        <div class="panel small" style="margin-top:14px">
+          <div style="font-weight:700;margin-bottom:8px">Recent</div>
+          <div id="recentList" class="list"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- right side small panel -->
+    <aside class="side-panel panel">
+      <div style="font-weight:700">Session</div>
+      <div class="small" id="dateLabel"></div>
+
+      <div style="margin-top:12px" class="small">Quick actions</div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+        <button class="btn" id="toggleAuto">Auto: Off</button>
+        <button class="btn" id="downloadBtn">Download CSV</button>
+      </div>
+
+      <div style="margin-top:18px" class="small">Present</div>
+      <div id="presentList" class="list" style="margin-top:8px"></div>
+    </aside>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    document.getElementById('dateLabel').textContent = new Date().toISOString().slice(0,10);
+    document.getElementById('dateSmall').textContent = new Date().toLocaleDateString();
+  </script>
+</body>
+</html>
